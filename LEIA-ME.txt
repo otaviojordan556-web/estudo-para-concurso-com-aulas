@@ -1,0 +1,22 @@
+# Projeto Aprovação 2027 — versão para PC
+
+## O que contém
+- Mapa mental navegável para Banco do Nordeste e trilha geral de Paripueira.
+- Pesquisa de assuntos, expansão/recolhimento de ramos e marcação de tópicos concluídos.
+- Progresso salvo automaticamente no navegador.
+- Caderno de anotações e backup JSON.
+- Suporte a instalação como aplicativo pelo Chrome/Edge e cache offline.
+
+## Publicar no GitHub Pages
+Envie `index.html`, `app.js`, `manifest.webmanifest`, `sw.js` e `icon.svg` para a raiz do repositório público. Substitua os arquivos existentes quando solicitado. Mantenha o GitHub Pages configurado para `main` e `/ (root)`.
+
+## Instalar no Windows
+1. Abra a URL do GitHub Pages no Chrome ou Edge.
+2. Aguarde a página carregar.
+3. No Chrome, use o ícone de instalação na barra de endereço ou menu ⋮ > Transmitir, salvar e compartilhar > Instalar página como app (o nome do menu pode variar).
+4. No Edge, menu ⋯ > Aplicativos > Instalar este site como aplicativo.
+5. O aplicativo aparecerá na lista de aplicativos do Windows e poderá ser fixado na barra de tarefas.
+
+Os dados ficam no perfil local do navegador/instalação. Use Exportar progresso para fazer backup.
+
+Observação: esta é uma aplicação web instalável (PWA), não um instalador `.exe` tradicional. Os assuntos são uma trilha preparatória geral e devem ser ajustados aos editais oficiais.

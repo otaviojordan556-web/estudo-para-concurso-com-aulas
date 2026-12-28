@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10243a">
+<meta name="description" content="Organizador de estudos para Banco do Nordeste e concursos de Paripueira.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Projeto Aprovação 2027</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121e30;--panel2:#192940;--line:#2b405b;--text:#edf4ff;--muted:#a9bad0;--accent:#67a7ff;--green:#54d69a;--gold:#ffd28b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#0b1220,#101d30);color:var(--text);font:15px/1.5 "Segoe UI",Arial,sans-serif}
+header{padding:25px max(20px,calc((100% - 1180px)/2));background:#12243a;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:clamp(24px,4vw,36px)}header p{margin:6px 0 0;color:var(--muted)}
+main{max-width:1180px;margin:auto;padding:22px 18px 55px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px;position:sticky;top:0;background:#0d1928ee;padding:12px 0;z-index:5;backdrop-filter:blur(10px)}
+input[type=search]{flex:1;min-width:220px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px}
+button{background:#203754;color:var(--text);border:1px solid #395675;border-radius:9px;padding:10px 13px;cursor:pointer;font-weight:600;min-height:42px}
+button:hover{background:#2b4b70}button.primary{background:#2368ad;border-color:#4389cf}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.progress-wrap,.panel,.branch{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.progress-wrap{padding:14px;margin-bottom:18px}.progress-top{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px}
+.track{height:9px;background:#26364b;border-radius:99px;overflow:hidden;margin-top:9px}.bar{height:100%;width:0;background:linear-gradient(90deg,#39b985,#8ce0b9);transition:width .2s}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tab.active{background:#2368ad;border-color:#4389cf}
+.branch{margin:14px 0;overflow:hidden}.branch-head{padding:16px;background:linear-gradient(90deg,#172b43,#142338);border-bottom:1px solid var(--line)}
+.branch-head h2{margin:0;font-size:20px}.branch-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.branch-actions{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}.branch-actions button{font-size:12px;padding:6px 9px;min-height:34px}
+.node{margin:7px 12px;border-left:2px solid #2c4e72;padding-left:10px}.node-row{display:flex;align-items:center;gap:9px;min-height:42px;background:var(--panel2);border:1px solid #263d58;border-radius:9px;padding:7px 9px}
+.node input{accent-color:#57d59a;width:18px;height:18px;flex:none}.node-title{font-weight:600;cursor:pointer;flex:1}.node-title.leaf{cursor:default;font-weight:450}
+.toggle{padding:2px 10px;min-width:36px;background:#28496d}.children{padding:3px 0 5px 9px}.collapsed{display:none}
+.leaf-label{color:var(--muted);font-size:12px}.hidden-search{display:none!important}
+.lower-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:20px}
+.resources{margin-top:18px}.resource-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px}.resource-card{background:var(--panel2);border:1px solid #263d58;border-radius:10px;padding:12px}.resource-card h3{font-size:14px;margin:0 0 8px}.resource-card a{display:block;color:#9bc8ff;text-decoration:none;padding:6px 0;font-size:13px;border-top:1px solid #314761}.resource-card a:hover{text-decoration:underline;color:#fff}.resource-card small{display:block;color:var(--muted);font-size:11px;margin-top:6px}.panel{padding:16px}.panel h2{margin:0 0 8px;font-size:18px}.panel p,.hint{color:var(--muted);font-size:13px}
+textarea{width:100%;min-height:150px;resize:vertical;background:#0d1928;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 "Segoe UI",Arial,sans-serif}
+.small{font-size:12px;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#183c35;border:1px solid #34745e;color:#eafff5;padding:11px 16px;border-radius:10px;transition:.2s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){.lower-grid{grid-template-columns:1fr}.toolbar{position:static}.node{margin-left:6px}.branch-head h2{font-size:17px}main{padding:14px 10px 40px}}
+@media print{body{background:white;color:#111}.toolbar,.tabs,.lower-grid,.branch-actions,.toggle{display:none}.branch,.node-row{break-inside:avoid;background:white;color:#111;border-color:#aaa}.children.collapsed{display:block}.branch-head p,.small{color:#444}}
+</style>
+</head>
+<body>
+<header><h1>🧠 Projeto Aprovação 2027</h1><p>Mapa mental interativo • Banco do Nordeste + Prefeitura de Paripueira</p></header>
+<main>
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Pesquisar matéria, assunto ou palavra-chave…" aria-label="Pesquisar">
+    <button id="expandAll">Expandir tudo</button><button id="collapseAll">Recolher tudo</button>
+    <button id="print">Imprimir / PDF</button><button id="installApp" class="primary" hidden>Instalar aplicativo</button>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-top"><strong>Meu progresso de estudos</strong><span id="count">0 de 0 tópicos</span></div>
+    <div class="track"><div class="bar" id="progress"></div></div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" data-tab="all">Visão geral</button>
+    <button class="tab" data-tab="bnb">Banco do Nordeste</button>
+    <button class="tab" data-tab="paripueira">Paripueira</button>
+  </div>
+  <div id="tree"></div>
+  <section class="panel resources" id="resources" aria-live="polite">
+    <h2>🎬 Aulas e materiais de estudo</h2>
+    <p>Links selecionados por matéria. Os links do YouTube abrem em uma nova página; materiais oficiais ajudam a conferir a legislação e os dados locais.</p>
+    <div id="resourceList" class="resource-grid"></div>
+  </section>
+  <div class="lower-grid">
+    <section class="panel"><h2>📝 Meu caderno de anotações</h2><p>Registre dúvidas, resumos, metas e observações. O texto é salvo automaticamente neste computador.</p><textarea id="notes" placeholder="Ex.: Revisar CMN e Banco Central; fazer 10 questões de interpretação..."></textarea><div id="noteStatus" class="small">Salvamento automático ativado.</div></section>
+    <section class="panel"><h2>💾 Backup do progresso</h2><p>Exporte suas marcações e anotações para guardar ou transferir para outro computador.</p><div class="actions"><button class="primary" id="export">Exportar progresso</button><button id="import">Importar progresso</button><input type="file" id="importFile" accept="application/json" hidden><button id="reset">Zerar marcações</button></div><p class="hint">Os dados ficam armazenados neste computador. Faça backup periodicamente.</p></section>
+  </div>
+  <section class="panel" style="margin-top:15px"><h2>📚 Como usar</h2><ol><li>Abra os ramos do mapa clicando no título ou no botão +.</li><li>Expanda os sub-ramos para chegar aos tópicos específicos.</li><li>Marque a caixa ao lado de cada tópico quando terminar de estudá-lo.</li><li>Use a pesquisa para encontrar rapidamente uma matéria.</li><li>Registre dúvidas no caderno e exporte seu progresso.</li></ol><p class="hint">Os conteúdos de Paripueira são trilhas preparatórias; o próximo edital precisa confirmar cargos e disciplinas. No Banco do Nordeste, confira sempre o edital oficial vigente antes de definir prioridades.</p></section>
+</main>
+<footer>Projeto de estudos pessoal • Seus dados permanecem neste navegador.</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
